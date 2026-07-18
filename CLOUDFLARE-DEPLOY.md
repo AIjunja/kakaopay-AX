@@ -6,13 +6,25 @@
 
 1. Cloudflare 대시보드에서 **Workers & Pages → kakaopay-ax**를 엽니다.
 2. **Settings → Variables and Secrets**로 이동합니다.
-3. Production 환경에 새 항목을 추가합니다.
-4. 이름은 `OPENAI_API_KEY`, 타입은 반드시 **Secret**으로 선택합니다.
-5. 값 입력창에 본인의 OpenAI API 키를 붙여넣고 저장합니다.
+3. Production 환경에 **새 변수**를 추가합니다. 기존 `OPENAI_MODEL`을 수정하지 않습니다.
+4. 이름은 `OPENAI_API_KEY`로 입력하고 값 입력창에 본인의 OpenAI API 키를 붙여넣습니다.
+5. Pages에서는 Secret 타입 드롭다운 대신 **Encrypt** 버튼/토글을 켠 뒤 저장합니다.
 6. 필요하면 **Deployments → Retry deployment**로 최신 `main`을 다시 배포합니다.
 7. https://kakaopay-ax.pages.dev/api/health 에서 `aiMode: true`와 `aiModel: "gpt-5.6-terra"`를 확인합니다.
 
 키를 명령어나 GitHub 파일에 적지 마세요. 채팅에도 붙여넣지 않습니다.
+
+## Encrypt가 보이지 않거나 선택되지 않을 때
+
+현재 프로젝트는 Worker가 아니라 Pages 프로젝트이므로 Pages 전용 명령을 사용합니다.
+
+```powershell
+cd "C:\Users\letgo\Documents\인재전쟁\kakaopay-AX-deploy"
+npx wrangler login
+npx wrangler pages secret put OPENAI_API_KEY --project-name kakaopay-ax
+```
+
+마지막 명령이 값을 요청할 때만 OpenAI API 키를 붙여넣습니다. 명령어 뒤에 키 값을 직접 적지 않습니다. 완료 후 Cloudflare의 최신 Production 배포를 다시 실행합니다.
 
 ## Pages 빌드 설정
 
