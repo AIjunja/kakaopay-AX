@@ -302,7 +302,7 @@
   async function loadCompanion() {
     if (!state.market) return null;
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 10500);
+    const timeout = setTimeout(() => controller.abort(), 7000);
     try {
       const payload = await fetchJSON('/api/companion', {
         method: 'POST',
@@ -536,16 +536,47 @@
     return ['WAIT_CHECK', 'BOTH_WAIT', '매수·매도보다 내 기준을 먼저 세울 구간이에요.'];
   }
 
+  function renderAnalysisProgress() {
+    const p = state.portfolio;
+    const current = Number(state.market?.market?.price);
+    const returnPct = p.averagePrice > 0 && Number.isFinite(current) ? ((current - p.averagePrice) / p.averagePrice) * 100 : null;
+    const dayChange = Number(state.market?.market?.changePct);
+    const newsCount = state.news?.items?.length;
+    if ($('#coach-mode')) $('#coach-mode').textContent = 'AI · 3가지 근거 대조 중';
+    $('#coach-content').setAttribute('aria-busy', 'true');
+    $('#coach-content').innerHTML = `<div class="analysis-stage" role="status" aria-label="종목 분석 진행 중">
+      <div class="analysis-stage-head"><span>AI 분석 중</span><b>${escapeHTML(state.name)} · 지금</b></div>
+      <h2>내 계좌와 오늘 시장을<br>대조하고 있어요.</h2>
+      <p>결론 전에 필요한 3가지만 확인합니다.</p>
+      <div class="analysis-meter" aria-hidden="true"><i></i></div>
+      <ol class="analysis-checks">
+        <li data-analysis-row="portfolio"><i>✓</i><div><b>내 계좌</b><span>비중 ${p.stockWeightPct.toFixed(1)}%${returnPct === null ? '' : ` · 손익 ${formatPercent(returnPct)}`}</span></div><em>확인</em></li>
+        <li data-analysis-row="market"><i>2</i><div><b>오늘 가격</b><span>${Number.isFinite(dayChange) ? `${formatPercent(dayChange)} · 5일 위치 계산` : '공개 시세 확인 중'}</span></div><em>대조 중</em></li>
+        <li data-analysis-row="news"><i>3</i><div><b>최근 기사</b><span>${Number.isFinite(newsCount) ? `관련 기사 ${newsCount}건 선별` : '관련 기사 선별 중'}</span></div><em>대기</em></li>
+      </ol>
+      <div class="analysis-ai-line"><span></span><b>AI가 근거를 한 문장씩 정리 중</b></div>
+    </div>`;
+    setTimeout(() => {
+      const row = $('[data-analysis-row="market"]');
+      if (!row) return;
+      row.classList.add('done'); row.querySelector('i').textContent = '✓'; row.querySelector('em').textContent = '확인';
+    }, 550);
+    setTimeout(() => {
+      const row = $('[data-analysis-row="news"]');
+      if (!row) return;
+      row.classList.add('done'); row.querySelector('i').textContent = '✓'; row.querySelector('em').textContent = '확인';
+    }, 1150);
+  }
+
   async function createTimingReport() {
     if (!readPortfolioForm()) return;
     setCoachProgress(3);
-    if ($('#coach-mode')) $('#coach-mode').textContent = 'AI · 결론 계산 중';
-    $('#coach-content').setAttribute('aria-busy', 'true');
-    $('#coach-content').innerHTML = `<div class="report-loading compact"><span></span><h2>오늘 할 일을 계산 중이에요.</h2><p>계좌 · 가격 · 최근 기사</p></div>`;
+    const analysisStartedAt = Date.now();
+    renderAnalysisProgress();
     try {
       await Promise.all([loadMarket(false), loadNews(false), loadHealth()]);
-      renderTimingReport(true);
-      await loadCompanion();
+      const minimumVisible = new Promise((resolve) => setTimeout(resolve, Math.max(0, 1800 - (Date.now() - analysisStartedAt))));
+      await Promise.all([loadCompanion(), minimumVisible]);
       renderTimingReport(false);
     } catch (error) {
       renderCoachError(error);

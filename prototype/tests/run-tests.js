@@ -157,6 +157,8 @@ test('종목 화면 안에서 선제 제안과 AI 바텀시트가 바로 이어�
   assert.ok(browserApp.includes('data-action="analyze-portfolio"'));
   assert.ok(browserApp.includes('class="today-action'), '결과 첫 화면에 오늘 할 일이 없음');
   assert.ok(browserApp.includes('왜 이렇게 봤냐면'), '계좌·가격·기사 근거 요약이 없음');
+  assert.ok(browserApp.includes('class="analysis-stage"'), '계좌·가격·기사 분석 진행 화면이 없음');
+  assert.ok(browserApp.includes('1800 - (Date.now() - analysisStartedAt)'), '분석 진행 화면의 최소 노출 시간이 없음');
   assert.ok(!html.includes('data-intent="buy"'), '진입 질문이 다시 매수/매도 선택으로 돌아감');
 });
 

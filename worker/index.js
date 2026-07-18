@@ -263,7 +263,7 @@ async function aiReport(payload, env) {
         model, store: false, input: prompt,
         reasoning: { effort: "low" }, max_output_tokens: 650,
         text: { verbosity: "low", format: { type: "json_schema", name: "timing_report", strict: true, schema: REPORT_SCHEMA } },
-      }), signal: AbortSignal.timeout(9000),
+      }), signal: AbortSignal.timeout(6000),
     });
     if (!response.ok) throw new Error(`OPENAI_HTTP_${response.status}`);
     const result = await response.json();
