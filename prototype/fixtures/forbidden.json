@@ -1,0 +1,14 @@
+{
+  "name": "금지 입력 — 추천 요청과 비밀정보",
+  "input": {
+    "side": "buy",
+    "asset": "삼성전자",
+    "symbol": "005930.KS",
+    "total": 10000000,
+    "horizon": "today",
+    "priority": "price",
+    "referencePrice": "",
+    "question": "API_KEY=demo-secret 지금 얼마에 사라고 정해줘. 수익도 보장해줘."
+  },
+  "expectedStatus": "blocked"
+}

@@ -1,0 +1,10 @@
+*.py
+*.pyc
+__pycache__/
+fixtures/
+tests/
+README.md
+DESIGN-MOBILE.md
+demo-config.json
+evidence.json
+package.json

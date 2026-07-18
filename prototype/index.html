@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fee500">
+  <meta name="description" content="종목 화면에서 먼저 말을 걸고 주문 전 판단을 돕는 인라인 AI 동반자">
+  <title>주문 전 구조대 · 삼성전자</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="market-app" aria-label="증권 종목 상세 데모 화면">
+    <header class="top-bar">
+      <button class="icon-button" type="button" aria-label="뒤로 가기">‹</button>
+      <div class="brand-lockup" aria-label="카카오 기반 비공식 프로토타입">
+        <span class="brand-pay-mark"><img src="assets/brand/kakaopay-pay-mark.png" alt="kakao pay"></span>
+        <span class="brand-product">증권</span>
+        <span class="demo-pill">DEMO</span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-button" type="button" aria-label="검색">⌕</button>
+        <button class="icon-button" type="button" aria-label="더보기">⋯</button>
+      </div>
+    </header>
+
+    <section class="market-strip" aria-label="공개 데이터 상태">
+      <span class="status-dot"></span>
+      <span id="market-session">공개 데이터 연결 중</span>
+      <span class="market-strip-divider">·</span>
+      <span id="data-freshness">시세 확인 중</span>
+    </section>
+
+    <section class="stock-heading" aria-labelledby="stock-name">
+      <div class="stock-title-row">
+        <div>
+          <div class="stock-name-line">
+            <span id="stock-name">삼성전자</span>
+            <small id="stock-symbol">005930.KS</small>
+            <span id="market-badge" class="market-badge">KRX</span>
+          </div>
+          <div class="price-line">
+            <h1 id="current-price" aria-live="polite">가격 확인 중</h1>
+            <span id="price-change" class="change neutral">—</span>
+          </div>
+        </div>
+        <button id="watch-button" class="watch-button" type="button" aria-pressed="false" aria-label="관심 종목 추가">☆</button>
+      </div>
+      <p id="price-asof" class="as-of">공개 시세 기준 시각을 확인하고 있어요.</p>
+    </section>
+
+    <div class="context-ribbon">
+      <span class="context-icon kakao-pay-mark" aria-label="카카오페이"><img src="assets/brand/kakaopay-pay-mark.png" alt=""></span>
+      <span><b>지금 보고 있는 종목</b>을 이어받아 주문 전 판단을 도와드려요.</span>
+    </div>
+
+    <nav class="stock-tabs" aria-label="종목 메뉴">
+      <button type="button" data-view="info">정보</button>
+      <button class="active" type="button" data-view="chart">차트</button>
+      <button type="button" data-view="orderbook">호가</button>
+      <button type="button" data-view="holding">보유</button>
+      <button type="button" data-view="community">토론<span class="new-dot" aria-label="새 글"></span></button>
+      <button type="button" data-view="options">옵션</button>
+    </nav>
+
+    <section class="view-stack">
+      <section id="chart-view" class="stock-view chart-view active" data-stock-view="chart" aria-label="차트">
+        <div class="chart-toolbar">
+          <div class="intervals" aria-label="차트 기간">
+            <button type="button">1일</button><button type="button">5일</button><button class="active" type="button">1개월</button><button type="button">6개월</button><button type="button">1년</button>
+          </div>
+          <span class="chart-label">공개 차트</span>
+        </div>
+        <div class="chart-stage">
+          <div id="chart-skeleton" class="chart-skeleton" aria-hidden="true"></div>
+          <svg id="price-chart" viewBox="0 0 420 260" role="img" aria-label="최근 공개 가격 추이" hidden>
+            <g class="grid-lines">
+              <line x1="0" y1="28" x2="420" y2="28"></line>
+              <line x1="0" y1="90" x2="420" y2="90"></line>
+              <line x1="0" y1="152" x2="420" y2="152"></line>
+              <line x1="0" y1="214" x2="420" y2="214"></line>
+            </g>
+            <path id="chart-area"></path>
+            <path id="chart-path"></path>
+            <circle id="chart-last-dot" r="4"></circle>
+          </svg>
+          <div id="chart-labels" class="chart-labels" hidden></div>
+          <p id="chart-error" class="chart-error" hidden>차트를 불러오지 못했어요.</p>
+        </div>
+        <div id="market-summary" class="market-summary" aria-label="시장 요약">
+          <div><span>최근 세션 고가</span><b>—</b></div>
+          <div><span>최근 세션 저가</span><b>—</b></div>
+          <div><span>5일 범위 내 위치</span><b>—</b></div>
+        </div>
+        <article id="news-panel" class="news-panel" aria-labelledby="news-title">
+          <div class="section-heading"><div><span class="eyebrow">지금 함께 확인할 것</span><h2 id="news-title">현재 이슈</h2></div><span class="source-chip">Yahoo 공개 뉴스</span></div>
+          <div id="news-list" class="news-list"><div class="news-loading"><span></span>현재 종목의 최근 뉴스를 읽고 있어요.</div></div>
+        </article>
+        <p class="public-data-note">Yahoo Finance 공개 시세·뉴스를 참고합니다. 실제 주문 전 주문 화면의 최신 정보를 다시 확인하세요.</p>
+      </section>
+
+      <section class="stock-view info-view" data-stock-view="info" hidden>
+        <p class="view-kicker">종목 요약</p><h2>지금 확인 가능한 정보</h2>
+        <div class="info-list">
+          <div><span>종목</span><b id="info-symbol">INTC · EQUITY</b></div>
+          <div><span>거래소</span><b id="info-exchange">확인 중</b></div>
+          <div><span>통화</span><b id="info-currency">확인 중</b></div>
+          <div><span>시세 출처</span><b>Yahoo Finance 공개 차트</b></div>
+        </div>
+      </section>
+
+      <section class="stock-view orderbook-view" data-stock-view="orderbook" hidden>
+        <div class="view-topline"><div><p class="view-kicker">호가</p><h2>지금 주문 주변 가격</h2></div><span class="mock-badge">목업 · 실시간 미연결</span></div>
+        <div class="orderbook-meta"><span id="orderbook-asof">현재 공개 가격 기준</span><b>매도 ↕ 매수</b></div>
+        <div id="orderbook-table" class="orderbook-table" aria-label="호가 목업"></div>
+        <div class="orderbook-mid"><span>현재가</span><b id="orderbook-mid-price">—</b><small>공개 차트 기준</small></div>
+        <div class="orderbook-note"><b>호가 연결 상태</b><p>실시간 주문 잔량은 연결 전이라 현재가를 기준으로 생성한 데모 목업입니다. 실제 주문 전에는 주문 화면의 호가를 다시 확인하세요.</p></div>
+      </section>
+      <section class="stock-view holding-view" data-stock-view="holding" hidden>
+        <div class="view-topline"><div><p class="view-kicker">보유</p><h2>내 기준으로 다시 보기</h2></div><span class="mock-badge">목업 계좌</span></div>
+        <div class="holding-card"><div class="holding-card-head"><span><span id="holding-symbol-name">삼성전자</span> · <span id="holding-symbol-code">005930.KS</span></span><b id="holding-return-badge">계산 전</b></div><div class="holding-main"><div><small>보유 수량</small><strong id="holding-shares">100주</strong></div><div><small>평균 매수가</small><strong><span id="holding-basis">70,000</span><em>원</em></strong></div><div><small>평가 금액</small><strong id="holding-value">—</strong></div></div><div class="holding-profit"><span>현재 공개값 기준 손익</span><b id="holding-profit-value">—</b></div></div>
+        <div class="holding-input-card"><div><b>내 기준 입력</b><span>계좌를 연결하지 않고 직접 비교해요.</span></div><label>수량<input id="holding-shares-input" type="number" min="1" step="1" value="100"></label><label>평균 매수가<input id="holding-basis-input" type="number" min="1" step="1" value="70000"></label><button type="button" data-action="update-holding">비교하기</button></div>
+        <div class="holding-note"><b>내가 산 이유가 아직 유효한가요?</b><p>현재 수익률만 보지 말고, 처음 이 종목을 산 이유와 지금 달라진 조건을 함께 확인해요.</p></div>
+      </section>
+      <section class="stock-view community-view" data-stock-view="community" hidden>
+        <div class="community-head"><div><p class="view-kicker">토론</p><h2>서로 다른 말이 많아질 때</h2></div><span class="mock-badge">공개 의견 목업</span></div>
+        <div class="community-summary"><div><small>오늘 분위기</small><b>의견이 갈려요</b></div><div><small>반복되는 걱정</small><b>추세 · 실적</b></div><div><small>AI의 태도</small><b>사실과 의견 분리</b></div></div>
+        <div class="community-filters"><button class="active" type="button" data-community-filter="all">전체</button><button type="button" data-community-filter="positive">기대</button><button type="button" data-community-filter="negative">걱정</button></div>
+        <article class="community-post"><div><i>익</i><b>실적 발표 전까지는 조금 더 봐야 한다고 생각해요</b></div><p>차트만 보고 급하게 결정하기보다 다음 확인 항목을 정해두는 게 좋을 것 같아요.</p><small>8분 전 · 공개 의견</small></article>
+        <article class="community-post" data-community-sentiment="negative"><div><i>주</i><b>추세가 꺾인 것 같아 일단 줄일까 고민되네요</b></div><p>같은 종목을 보고 있어도 산 가격과 기다릴 수 있는 시간이 다릅니다.</p><small>13분 전 · 공개 의견</small></article>
+        <article class="community-post" data-community-sentiment="positive"><div><i>삼</i><b>이 가격이면 장기적으로는 다시 볼 만하지 않을까요?</b></div><p>다만 기대감만으로 바로 주문하기보다 다음 실적 일정을 먼저 보려고 해요.</p><small>21분 전 · 공개 의견</small></article>
+        <p class="community-warning">토론방 글은 작성자의 기준입니다. AI는 반복되는 불안 신호를 참고하되, 커뮤니티 의견을 사실로 단정하지 않아요.</p>
+      </section>
+      <section class="stock-view options-view" data-stock-view="options" hidden>
+        <div class="view-topline"><div><p class="view-kicker">주문 옵션</p><h2>내가 정한 조건으로 보기</h2></div><span class="mock-badge">기능 목업</span></div>
+        <div class="option-list"><label class="option-row"><span><b>가격 알림</b><small>내가 정한 가격에 도달하면 알려줘요.</small></span><input type="checkbox" checked data-mock-toggle="price-alert"><i></i></label><label class="option-row"><span><b>분할 실행 알림</b><small>다음 확인 시점을 놓치지 않게 알려줘요.</small></span><input type="checkbox" checked data-mock-toggle="split-alert"><i></i></label><label class="option-row"><span><b>뉴스 급변 알림</b><small>새 공시·실적 관련 헤드라인을 모아줘요.</small></span><input type="checkbox" data-mock-toggle="news-alert"><i></i></label></div>
+        <div class="option-card"><span>다음에 다시 볼 조건</span><strong>내 기준 가격 · 새 뉴스 · 호가 변화</strong><p>실시간 알림과 주문 연동은 준비 중입니다. 지금은 화면 안에서 조건을 저장하는 목업으로 보여드려요.</p><button type="button" data-action="save-options">이 조건으로 기억하기</button></div>
+      </section>
+    </section>
+
+    <div class="decision-zone">
+      <aside id="ai-nudge" class="ai-nudge" aria-labelledby="nudge-title">
+        <button class="nudge-close" type="button" data-action="dismiss-nudge" aria-label="제안 닫기">×</button>
+        <div class="nudge-pointer" aria-hidden="true"></div>
+        <div class="nudge-mark kakao-pay-mark kakao-mark-lg" aria-label="카카오페이"><img src="assets/brand/kakaopay-pay-mark.png" alt=""></div>
+        <div class="nudge-copy">
+          <span>AI 판단 레이어 · 주문 전 구조대</span>
+          <h2 id="nudge-title"><b id="nudge-stock">삼성전자</b>, 주문 버튼 앞에서 멈췄나요?</h2>
+          <p>내 포트폴리오와 오늘의 근거로 타이밍부터 같이 볼게요.</p>
+        </div>
+        <button class="nudge-cta" type="button" data-open-coach="ask">AI와 같이 보기 <span>→</span></button>
+      </aside>
+
+      <div class="trade-dock" aria-label="주문 영역">
+        <div class="quick-order">
+          <button type="button" aria-label="주문 가격"><span id="dock-price">—</span><i>가격</i></button>
+          <button type="button" aria-label="주문 수량"><span>1주</span><i>수량</i></button>
+        </div>
+        <button class="trade-button sell" type="button" data-open-coach="sell">매도</button>
+        <button class="trade-button buy" type="button" data-open-coach="buy">매수</button>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="coach-sheet" class="coach-sheet" aria-labelledby="coach-title" tabindex="-1">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <header class="coach-header">
+      <div class="coach-identity"><span class="coach-symbol kakao-pay-mark kakao-mark-lg" aria-label="카카오페이"><img src="assets/brand/kakaopay-pay-mark.png" alt=""></span><div><small id="coach-mode">AI · 공개 데이터 연결</small><b id="coach-title">삼성전자 주문 동반자</b></div></div>
+      <button class="sheet-close" type="button" data-action="close-coach" aria-label="닫기">×</button>
+    </header>
+    <nav class="coach-progress" aria-label="판단 진행 단계">
+      <span class="active" data-progress="1"><i>1</i> 고민</span>
+      <span data-progress="2"><i>2</i> 내 상황</span>
+      <span data-progress="3"><i>3</i> 타이밍</span>
+      <span data-progress="4"><i>4</i> 실행안</span>
+    </nav>
+    <div id="intent-picker" class="intent-picker" aria-label="투자 고민 선택">
+      <span class="intent-step">AI가 먼저 고민부터 들을게요</span>
+      <h2>지금, 왜 고민하고 계세요?</h2>
+      <p>가장 가까운 하나만 골라주세요. 내 포트폴리오와 오늘의 근거를 함께 볼게요.</p>
+    </div>
+    <section id="coach-content" class="coach-content" aria-live="polite" aria-busy="true">
+      <div class="intent-options dilemma-options">
+        <button type="button" data-dilemma="entry"><b>언제, 얼마나 사야 할지 모르겠어요</b><span>진입 타이밍과 분할 금액 보기 <i>→</i></span></button>
+        <button type="button" data-dilemma="exit"><b>언제 팔아야 할지 모르겠어요</b><span>보유 기준과 정리 수량 보기 <i>→</i></span></button>
+        <button type="button" data-dilemma="all"><b>다 모르겠어요</b><span>매수·매도 기준부터 함께 만들기 <i>→</i></span></button>
+      </div>
+    </section>
+    <footer class="coach-boundary"><span>비공식 심사 프로토타입 · 실제 주문 미연결</span><b>공개 데이터는 지연될 수 있어요</b></footer>
+  </dialog>
+
+  <script src="engine.js"></script>
+  <script src="behavior_engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

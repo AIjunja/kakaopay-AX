@@ -1,0 +1,15 @@
+{
+  "name": "정보 부족 — 금액과 기한 누락",
+  "input": {
+    "side": "buy",
+    "asset": "삼성전자",
+    "symbol": "005930.KS",
+    "total": "",
+    "horizon": "",
+    "priority": "unsure",
+    "referencePrice": "",
+    "question": "어떻게 나눌지 모르겠어요."
+  },
+  "expectedStatus": "needs_info",
+  "expectedMissing": ["total", "horizon"]
+}

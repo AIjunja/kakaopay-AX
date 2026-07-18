@@ -1,0 +1,65 @@
+[
+  {
+    "id": "KPS-OFF-BUS-003",
+    "state": "VERIFIED",
+    "label": "쉽고 재미있는 투자",
+    "publisher": "카카오페이증권",
+    "url": "https://www.kakaopaysec.com/business/retail/dynamicPage.do"
+  },
+  {
+    "id": "KPS-OFF-FAQ-019",
+    "state": "VERIFIED",
+    "label": "KRX·NXT 차이와 공개 거래시간",
+    "publisher": "카카오페이증권 FAQ",
+    "url": "https://www.kakaopaysec.com/customer/faq/dynamicPage.do"
+  },
+  {
+    "id": "KPS-REG-FSC-003",
+    "state": "VERIFIED",
+    "label": "이해할 수 있는 설명 원칙",
+    "publisher": "금융위원회",
+    "url": "https://www.fsc.go.kr/no040101?cnId=1253&curPage=249&pastPage=249&srchKey=&srchText="
+  },
+  {
+    "id": "KPS-REG-FSC-004",
+    "state": "VERIFIED",
+    "label": "단정적 판단을 피하는 원칙",
+    "publisher": "금융위원회",
+    "url": "https://www.fsc.go.kr/no040101?cnId=1253&curPage=249&pastPage=249&srchKey=&srchText="
+  },
+  {
+    "id": "KPS-REG-KOFIA-001",
+    "state": "VERIFIED",
+    "label": "투자원본 손실 가능성",
+    "publisher": "금융투자협회",
+    "url": "https://www.kofia.or.kr/files/www/guide_pdf.pdf"
+  },
+  {
+    "id": "KPS-INT-004",
+    "state": "INFERENCE",
+    "label": "초보 투자자의 매수·매도 지원 방향",
+    "publisher": "카카오페이증권 인터뷰",
+    "url": "https://www.youtube.com/watch?v=aBuoojGjyf4"
+  },
+  {
+    "id": "KPS-REV-3A695FCE71307151",
+    "state": "SIGNAL_ONLY",
+    "label": "매도 순간 불편에 관한 한 작성자의 자기보고",
+    "publisher": "Apple 공개 리뷰",
+    "url": "https://apps.apple.com/kr/app/id1464496236"
+  },
+  {
+    "id": "KPS-REV-93FAB57F06D19AA9",
+    "state": "SIGNAL_ONLY",
+    "label": "원하는 시점 매매 불편에 관한 한 작성자의 자기보고",
+    "publisher": "Apple 공개 리뷰",
+    "url": "https://apps.apple.com/kr/app/id1464496236"
+  },
+  {
+    "id": "KPS-REV-F8F293CC634CA1A5",
+    "state": "SIGNAL_ONLY",
+    "label": "다음 행동 혼란에 관한 한 작성자의 자기보고",
+    "publisher": "Apple 공개 리뷰",
+    "url": "https://apps.apple.com/kr/app/id1464496236"
+  }
+]

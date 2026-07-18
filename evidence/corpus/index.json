@@ -1,0 +1,131 @@
+{
+  "generated_at": "2026-07-17T13:48:08.657372+00:00",
+  "record_count": 367,
+  "minimum_required": 300,
+  "minimum_passed": true,
+  "type_counts": {
+    "desired_outcome_signal": 40,
+    "official_interview_statement": 12,
+    "official_service_rule": 38,
+    "official_service_statement": 13,
+    "pain_point_signal": 253,
+    "regulatory_guardrail": 11
+  },
+  "tier_counts": {
+    "1": 62,
+    "2": 12,
+    "3": 293
+  },
+  "publisher_counts": {
+    "Apple App Store 공개 리뷰": 145,
+    "Google Play 공개 리뷰": 148,
+    "국가법령정보센터": 3,
+    "금융위원회": 6,
+    "금융투자협회": 2,
+    "조코딩 AX 파트너스·카카오페이증권 인터뷰": 12,
+    "카카오페이증권": 51
+  },
+  "tag_counts": {
+    "information_explanation": 97,
+    "ui_navigation_display": 90,
+    "other_securities_context": 80,
+    "account_process_support": 77,
+    "order_execution_rules": 68,
+    "trading_continuity": 52,
+    "trust_risk_safety": 39,
+    "performance_latency": 33,
+    "alerts_community_noise": 28,
+    "fees_tax_fx_settlement": 24,
+    "buy_sell_decision_support": 13
+  },
+  "source_manifest": {
+    "kps_business": {
+      "title": "카카오페이증권 개인금융 서비스",
+      "publisher": "카카오페이증권",
+      "url": "https://www.kakaopaysec.com/business/retail/dynamicPage.do",
+      "snapshot": "evidence/raw-official-20260717/kps_business.html",
+      "bytes": 20828,
+      "sha256": "250F19554B475CF840B183CC9C602A3990C54FA1B7D60BBA8665BA4DF1025355"
+    },
+    "kps_faq": {
+      "title": "카카오페이증권 자주 묻는 질문",
+      "publisher": "카카오페이증권",
+      "url": "https://www.kakaopaysec.com/customer/faq/dynamicPage.do",
+      "snapshot": "evidence/raw-official-20260717/kps_faq.html",
+      "bytes": 42611,
+      "sha256": "91CF7F8D70739C09C2C2C404667FE6F1CCEB548554725402ED97A0B87E3B31C4"
+    },
+    "kps_outage": {
+      "title": "주문장애 대처방법 및 보상기준",
+      "publisher": "카카오페이증권",
+      "url": "https://kakaopaysec.com/portal/cstmnotice-obstc/dynamicPage.do",
+      "snapshot": "evidence/raw-official-20260717/kps_outage.html",
+      "bytes": 31666,
+      "sha256": "9CAEB28A67908DFD891D182E824204C337D2B5750E1F1668356D6D04103BA395"
+    },
+    "kps_quotation": {
+      "title": "해외주식 시세 관련 유의사항",
+      "publisher": "카카오페이증권",
+      "url": "https://www.kakaopaysec.com/guide/quotation/dynamicPage.do",
+      "snapshot": "evidence/raw-official-20260717/kps_quotation.html",
+      "bytes": 23736,
+      "sha256": "DDB509ED162AB49545D736AE374D7AE54ADB79CE6206C988B7029207B08B583C"
+    },
+    "fsc_six_principles": {
+      "title": "금융소비자보호법 6대 판매원칙",
+      "publisher": "금융위원회",
+      "url": "https://www.fsc.go.kr/no040101?cnId=1253&curPage=249&pastPage=249&srchKey=&srchText=",
+      "snapshot": "evidence/raw-official-20260717/fsc_six_principles.html",
+      "bytes": 108988,
+      "sha256": "FB845A488D37AA5B4C88B89EF538342C29AF6997C35CD559143521C17A264D60"
+    },
+    "fsc_transaction_guide": {
+      "title": "금융거래 시 알아야 할 중요사항",
+      "publisher": "금융위원회",
+      "url": "https://www.fsc.go.kr/po020201/75646?curPage=4&srchBeginDt=&srchCtgry=&srchEndDt=&srchKey=&srchText=",
+      "snapshot": "evidence/raw-official-20260717/fsc_transaction_guide.html",
+      "bytes": 121393,
+      "sha256": "9D02417F032F8399B80F2FC595D5761523852C7D0D6A6C614BCB56E6810C1896"
+    },
+    "law_financial_consumer": {
+      "title": "금융소비자 보호에 관한 법률",
+      "publisher": "국가법령정보센터",
+      "url": "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20260102&lsiSeq=277247&urlMode=lsInfoP",
+      "snapshot": "evidence/raw-official-20260717/law_financial_consumer.html",
+      "bytes": 145693,
+      "sha256": "C52A47147E2CCABEB554FC462063F17E5673424AEDF9214235455F49E8FA5BBA"
+    },
+    "kofia_investor_guide": {
+      "title": "금융투자상품에 투자하기",
+      "publisher": "금융투자협회",
+      "url": "https://www.kofia.or.kr/files/www/guide_pdf.pdf",
+      "snapshot": "evidence/raw-official-20260717/kofia_investor_guide.pdf",
+      "bytes": 35984376,
+      "sha256": "2842FAE89B82CB213F140A64ADDEE2AC3107387166A46D7A96857B7E2D8E165D"
+    }
+  },
+  "files": {
+    "jsonl": {
+      "path": "evidence/corpus/evidence.jsonl",
+      "sha256": "DD02FE8746E59B6346B38CBC16162EFA145CD88D50BA87071F9E6E34724CEB90"
+    },
+    "csv": {
+      "path": "evidence/corpus/evidence.csv",
+      "sha256": "155249B5B1411A4B0D3747A2349BD628BC201118064240ADD2F1EB532918A7D7"
+    },
+    "raw_store": {
+      "path": "evidence/raw-store-20260717/kakaopay-securities.json",
+      "sha256": "A0F527A202B14EF76B02FE09A28AFE9AD0DD84F1B9BE4FBE427249412F31E63A"
+    },
+    "video_transcript": {
+      "path": "C:\\Users\\letgo\\Documents\\인재전쟁\\research\\ax-interviews\\aBuoojGjyf4\\aBuoojGjyf4.ko-orig.json3",
+      "sha256": "164CBC6DB05FAF8D51B26C442D01B78E3DF5579E663FC8203ABDD8201E602399"
+    }
+  },
+  "interpretation_rules": [
+    "공개 앱 리뷰는 자기보고 신호이며 실제 장애·원인·귀책·전체 고객 비율을 입증하지 않는다.",
+    "회사 공식 페이지는 공개 안내 범위만 입증하며 개별 고객 사례를 확정하지 않는다.",
+    "인터뷰는 방향성 근거이며 본선 당일 상세 요구사항보다 우선하지 않는다.",
+    "규제 자료는 제품 안전 경계용이며 법률 자문을 대신하지 않는다."
+  ]
+}

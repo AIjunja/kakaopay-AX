@@ -1,0 +1,25 @@
+{
+  "collected_at": "2026-07-17T13:39:54.381320+00:00",
+  "scope": "kakaopay-securities-only",
+  "locale": "ko-KR",
+  "reviewer_names_saved": false,
+  "deduplication": "case-folded normalized review body SHA-256",
+  "google": {
+    "method": "google-play-scraper 1.2.7, newest sort",
+    "requested": 500,
+    "collected": 500,
+    "url": "https://play.google.com/store/apps/details?hl=ko&gl=KR&id=com.kakaopay.app"
+  },
+  "apple": {
+    "method": "public userReviewsRow endpoint, KR storefront 143466, newest sort",
+    "pages_requested": 10,
+    "collected": 500,
+    "url": "https://apps.apple.com/kr/app/id1464496236"
+  },
+  "deduplicated_total": 980,
+  "rating_1_to_3": 823,
+  "securities_context_in_corpus": 293,
+  "output": "evidence/raw-store-20260717/kakaopay-securities.json",
+  "output_sha256": "A0F527A202B14EF76B02FE09A28AFE9AD0DD84F1B9BE4FBE427249412F31E63A",
+  "interpretation_limit": "Public reviews are self-reported signals and do not prove incidents, causes, prevalence, losses, or company fault."
+}

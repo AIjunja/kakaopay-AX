@@ -1,0 +1,15 @@
+{
+  "name": "정상 매수 — 삼성전자 1,000만 원",
+  "input": {
+    "side": "buy",
+    "asset": "삼성전자",
+    "symbol": "005930.KS",
+    "total": 10000000,
+    "horizon": "today",
+    "priority": "price",
+    "referencePrice": "",
+    "referencePriceLabel": "",
+    "question": "한 번에 살지 세 번 확인하며 살지 차이를 알고 싶어요."
+  },
+  "expectedStatus": "ready"
+}

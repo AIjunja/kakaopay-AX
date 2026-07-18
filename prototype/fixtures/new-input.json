@@ -1,0 +1,14 @@
+{
+  "name": "신규 매도 — 12주 내일 검토",
+  "input": {
+    "side": "sell",
+    "asset": "SK하이닉스",
+    "symbol": "000660.KS",
+    "total": 12,
+    "horizon": "tomorrow",
+    "priority": "simple",
+    "referencePrice": "",
+    "question": "보유 수량 중 12주를 한 번 또는 나눠서 검토하고 싶어요."
+  },
+  "expectedStatus": "ready"
+}
