@@ -1,22 +1,27 @@
 # KakaoPay AX — AI 주식 타이밍 동반자
 
-초보 투자자가 종목 화면에서 매수·매도를 고민할 때 포트폴리오, 공개 시세, 최근 뉴스 헤드라인을 함께 분석해 `매수 우선 / 매도 우선 / 관망`과 근거를 보여주는 모바일 웹앱입니다.
+종목은 골랐지만 언제·얼마나 사고팔지 막막한 초보 투자자를 위한 모바일 웹앱입니다. 사용자의 고민과 포트폴리오, 공개 시세, 최근 뉴스를 함께 분석해 `매수 우선 / 매도 우선 / 관망` 중 현재 타이밍과 단계별 실행안을 근거와 함께 보여줍니다.
 
-## 서비스 흐름
+운영 데모: https://kakaopay-ax.pages.dev/?coach=1
 
-1. `언제·얼마나 살지 / 언제 팔지 / 다 모르겠다` 중 고민 선택
-2. 보유 수량, 평균단가, 종목 비중, 가용 현금 확인
-3. Yahoo Finance 공개 시세·뉴스와 포트폴리오를 OpenAI가 함께 분석
-4. 타이밍 결론, 근거 시각화, 일관된 3단계 실행안 제공
+## 핵심 기능·시연 포인트
+
+- `언제 얼마나 사야 할지 / 언제 팔아야 할지 / 다 모르겠다` 중 고민을 선택하고, 보유 수량·평균단가·종목 비중·가용 현금을 입력합니다.
+- Yahoo Finance 공개 시세·당일 변동·최근 가격 위치·뉴스를 포트폴리오와 결합해 현재 타이밍과 판단 근거를 시각화합니다.
+- AI가 결론, 이유, 위험 신호와 3단계 실행안을 구조화된 리포트로 설명하며, API 장애 시 규칙 기반 분석으로 자동 전환합니다.
+
+## 사용 도구 + 데이터 출처
+
+- OpenAI Responses API (`gpt-5.6-terra`) — 포트폴리오·시세·뉴스 근거를 일관된 JSON 리포트로 생성
+- Yahoo Finance 공개 Chart/Search API — 종목 가격, 변동폭, 시계열, 뉴스 제목·출처·원문 링크
+- Cloudflare Pages + Pages Functions — 모바일 웹 배포, 서버 API 프록시, OpenAI API 키 비밀 저장
 
 ## 구조
 
-- `prototype/`: 모바일 프론트엔드와 로컬 Python 데모 서버
-- `worker/`: Cloudflare Workers용 실제 API
-- `wrangler.jsonc`: 정적 자산과 API를 함께 배포하는 설정
+- `prototype/`: 모바일 프론트엔드와 Pages Advanced Mode 진입점
+- `worker/`: 시세·뉴스·OpenAI 리포트 API
+- `wrangler.jsonc`: Cloudflare Pages 배포 설정
 - `evidence/`, `briefs/`: 제품 근거와 설계 문서
-
-Cloudflare 배포에서는 `/api/*`만 Worker가 처리하고, 나머지 파일은 Static Assets로 제공합니다.
 
 ## 로컬 실행
 
@@ -25,31 +30,26 @@ npm install
 npm run dev
 ```
 
-OpenAI까지 로컬에서 확인하려면 `.env.example`을 `.dev.vars`로 복사하고 값을 입력합니다. `.dev.vars`는 Git에 포함되지 않습니다.
+키가 없으면 결정론적 포트폴리오 분석 모드로 동작합니다. 로컬 AI 모드가 필요할 때만 `.dev.vars`에 키를 넣고, 해당 파일은 절대 커밋하지 않습니다.
 
 ```text
-OPENAI_API_KEY=실제_키
-OPENAI_MODEL=gpt-5-mini
+OPENAI_API_KEY=본인의_실제_키
 ```
-
-키가 없으면 서비스는 결정론적 포트폴리오 분석 모드로 동작합니다.
 
 ## 검증
 
 ```powershell
 npm run check
-npx wrangler deploy --dry-run
+npx wrangler pages functions build
 ```
 
-## Cloudflare 정식 배포
+Cloudflare Secret 설정은 [CLOUDFLARE-DEPLOY.md](./CLOUDFLARE-DEPLOY.md)를 참고하세요.
 
-자세한 순서는 [CLOUDFLARE-DEPLOY.md](./CLOUDFLARE-DEPLOY.md)를 참고하세요.
-
-중요: `OPENAI_API_KEY`를 GitHub 코드, `wrangler.jsonc`, `.env.example`, 스크린샷 또는 로그에 입력하지 마세요.
+중요: `OPENAI_API_KEY`를 GitHub 코드, 설정 파일, 스크린샷, 채팅 또는 제출 로그에 입력하지 마세요.
 
 ## 데이터 경계
 
-- Yahoo Finance 공개 데이터는 지연·정정될 수 있습니다.
-- 뉴스는 제목·출처·원문 링크만 사용하며 가격 영향을 확정하지 않습니다.
-- 실제 계좌·실시간 호가·주문 API는 아직 연결하지 않습니다.
+- Yahoo Finance 공개 데이터는 지연·오류·정정될 수 있습니다.
+- 뉴스 제목만으로 가격 변동의 원인을 확정하지 않습니다.
+- 실제 계좌·실시간 호가·주문 API는 연결하지 않습니다.
 - AI 리포트는 참고 자료이며 수익이나 체결을 보장하지 않습니다.

@@ -223,7 +223,7 @@ async function aiReport(payload, env) {
     const response = await fetch("https://api.openai.com/v1/responses", {
       method: "POST", headers: { authorization: `Bearer ${env.OPENAI_API_KEY}`, "content-type": "application/json" },
       body: JSON.stringify({
-        model: env.OPENAI_MODEL || "gpt-5-mini", store: false, input: prompt,
+        model: env.OPENAI_MODEL || "gpt-5.6-terra", store: false, input: prompt,
         reasoning: { effort: "low" }, max_output_tokens: 2400,
         text: { format: { type: "json_schema", name: "timing_report", strict: true, schema: REPORT_SCHEMA } },
       }), signal: AbortSignal.timeout(25000),
@@ -239,7 +239,7 @@ async function aiReport(payload, env) {
     if (!ALLOWED_TIMINGS[dilemma]?.has(report.timing) || concentrated) {
       report.stance = fallback.stance; report.timing = fallback.timing; report.timingLabel = fallback.timingLabel; report.actionPlan = fallback.actionPlan;
     }
-    return { mode: "ai", model: env.OPENAI_MODEL || "gpt-5-mini", ...report };
+    return { mode: "ai", model: env.OPENAI_MODEL || "gpt-5.6-terra", ...report };
   } catch (error) {
     return deterministicReport(payload, `AI 연결 오류로 로컬 분석을 사용했어요: ${error.name}`);
   }
@@ -256,7 +256,7 @@ async function api(request, env, url) {
     if (url.pathname === "/api/health") return json({
       ok: true, runtime: "Cloudflare Workers", marketProvider: "Yahoo Finance public chart",
       newsProvider: "Yahoo Finance public search", aiMode: Boolean(env.OPENAI_API_KEY),
-      aiModel: env.OPENAI_API_KEY ? (env.OPENAI_MODEL || "gpt-5-mini") : null,
+      aiModel: env.OPENAI_API_KEY ? (env.OPENAI_MODEL || "gpt-5.6-terra") : null,
       cacheTtlSeconds: 60, newsCacheTtlSeconds: 300,
     });
     if (url.pathname === "/api/market" && request.method === "GET") return json({ ok: true, data: await marketSnapshot(url.searchParams.get("symbol")) });
