@@ -24,7 +24,7 @@ MAX_BODY_BYTES = 32_768
 MARKET_CACHE: dict[str, tuple[float, dict[str, Any]]] = {}
 NEWS_CACHE_TTL_SECONDS = 300
 NEWS_CACHE: dict[str, tuple[float, dict[str, Any]]] = {}
-DEFAULT_OPENAI_MODEL = "gpt-5-mini"
+DEFAULT_OPENAI_MODEL = "gpt-5.6-luna"
 # 구조화 응답은 첫 호출에서 수 초가 더 걸릴 수 있어, 너무 짧은 외부 설정도
 # 모바일 화면에서 즉시 fallback 되지 않도록 실사용 하한을 둡니다.
 OPENAI_TIMEOUT_SECONDS = max(20, min(30, int(os.environ.get("OPENAI_TIMEOUT_SECONDS", "20"))))
@@ -378,7 +378,7 @@ class AppHandler(SimpleHTTPRequestHandler):
                     "marketProvider": _market_provider_name(),
                     "marketProviderRequested": os.environ.get("MARKET_DATA_PROVIDER", "auto"),
                     "tossInvestConfigured": _toss_configured(),
-                    "newsProvider": "Yahoo Finance public RSS",
+                    "newsProvider": "Google News public RSS",
                     "aiMode": bool(os.environ.get("OPENAI_API_KEY")),
                     "aiModel": (os.environ.get("OPENAI_MODEL") or DEFAULT_OPENAI_MODEL) if os.environ.get("OPENAI_API_KEY") else None,
                     "aiTimeoutSeconds": OPENAI_TIMEOUT_SECONDS,

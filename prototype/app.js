@@ -301,10 +301,13 @@
 
   async function loadCompanion() {
     if (!state.market) return null;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10500);
     try {
       const payload = await fetchJSON('/api/companion', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
         body: JSON.stringify({
           intent: {
             side: state.side,
@@ -326,6 +329,8 @@
       state.companion = payload.data;
     } catch (_) {
       state.companion = null;
+    } finally {
+      clearTimeout(timeout);
     }
     return state.companion;
   }
@@ -464,25 +469,35 @@
   function renderPortfolioStep(errorMessage = '') {
     const copy = dilemmaCopy();
     const p = state.portfolio;
+    const hiddenFields = [];
+    const visibleFields = [];
+    const fields = {
+      shares: `<label><span>보유 수량</span><div><input id="portfolio-shares" type="number" min="0" step="1" value="${escapeHTML(p.holdingShares)}"><i>주</i></div></label>`,
+      average: `<label><span>평균 매수가</span><div><input id="portfolio-average" type="number" min="0" step="100" value="${escapeHTML(p.averagePrice)}"><i>원</i></div></label>`,
+      weight: `<label><span>이 종목 비중</span><div><input id="portfolio-weight" type="number" min="0" max="100" step="1" value="${escapeHTML(p.stockWeightPct)}"><i>%</i></div></label>`,
+      cash: `<label><span>추가 가능 금액</span><div><input id="portfolio-cash" type="number" min="0" step="10000" value="${escapeHTML(p.availableCash)}"><i>원</i></div></label>`
+    };
+    const visibleKeys = state.dilemma === 'entry' ? ['weight', 'cash'] : state.dilemma === 'exit' ? ['shares', 'average', 'weight'] : ['shares', 'average', 'weight', 'cash'];
+    ['shares', 'average', 'weight', 'cash'].forEach((key) => {
+      if (visibleKeys.includes(key)) visibleFields.push(fields[key]);
+      else {
+        const hidden = { shares: ['portfolio-shares', p.holdingShares], average: ['portfolio-average', p.averagePrice], weight: ['portfolio-weight', p.stockWeightPct], cash: ['portfolio-cash', p.availableCash] }[key];
+        hiddenFields.push(`<input id="${hidden[0]}" type="hidden" value="${escapeHTML(hidden[1])}">`);
+      }
+    });
     if ($('#intent-picker')) $('#intent-picker').hidden = true;
     setCoachProgress(2);
-    if ($('#coach-mode')) $('#coach-mode').textContent = 'AI · 내 포트폴리오 확인';
+    if ($('#coach-mode')) $('#coach-mode').textContent = `AI · ${copy[0]} 기준 확인`;
     $('#coach-content').setAttribute('aria-busy', 'false');
     $('#coach-content').innerHTML = `<div class="portfolio-step stage-screen">
-      <span class="stage-kicker">2단계 · 내 상황</span>
-      <h2>${escapeHTML(copy[0])}을 보려면<br>내 기준부터 필요해요.</h2>
-      <p>${escapeHTML(copy[1])} 아래 값은 수정 가능한 데모 포트폴리오예요.</p>
-      <div class="portfolio-badge"><span>DEMO PORTFOLIO</span><b>${escapeHTML(state.name)} 집중도 분석</b></div>
-      <div class="portfolio-form">
-        <label><span>보유 수량</span><div><input id="portfolio-shares" type="number" min="0" step="1" value="${escapeHTML(p.holdingShares)}"><i>주</i></div></label>
-        <label><span>평균 매수가</span><div><input id="portfolio-average" type="number" min="0" step="100" value="${escapeHTML(p.averagePrice)}"><i>원</i></div></label>
-        <label><span>전체 자산 중 이 종목</span><div><input id="portfolio-weight" type="number" min="0" max="100" step="1" value="${escapeHTML(p.stockWeightPct)}"><i>%</i></div></label>
-        <label><span>추가로 쓸 수 있는 금액</span><div><input id="portfolio-cash" type="number" min="0" step="10000" value="${escapeHTML(p.availableCash)}"><i>원</i></div></label>
-      </div>
+      <span class="selected-dilemma">${escapeHTML(copy[0])}</span>
+      <h2>내 계좌 기준만<br>빠르게 확인할게요.</h2>
+      <p>수정 가능한 데모 값이에요. 판단에 필요한 항목만 보여드려요.</p>
+      <div class="portfolio-form portfolio-compact">${visibleFields.join('')}</div>
+      ${hiddenFields.join('')}
       ${errorMessage ? `<p class="portfolio-error">${escapeHTML(errorMessage)}</p>` : ''}
-      <div class="portfolio-context"><span>투자 성향 <b>중립형</b></span><span>기준 기간 <b>1년</b></span><span>계좌 연결 <b>데모</b></span></div>
-      <button class="report-cta" type="button" data-action="analyze-portfolio">AI 타이밍 리포트 만들기 <span>→</span></button>
-      <small class="stage-disclaimer">실서비스에서는 증권 계좌의 보유·평단·비중을 동의 후 자동으로 연결합니다.</small>
+      <button class="report-cta" type="button" data-action="analyze-portfolio">내 기준으로 지금 판단 <span>→</span></button>
+      <small class="stage-disclaimer">실서비스에서는 동의 후 계좌 정보가 자동으로 채워집니다.</small>
     </div>`;
   }
 
@@ -524,31 +539,30 @@
   async function createTimingReport() {
     if (!readPortfolioForm()) return;
     setCoachProgress(3);
-    if ($('#coach-mode')) $('#coach-mode').textContent = 'OpenAI · 근거 종합 중';
+    if ($('#coach-mode')) $('#coach-mode').textContent = 'AI · 결론 계산 중';
     $('#coach-content').setAttribute('aria-busy', 'true');
-    $('#coach-content').innerHTML = `<div class="report-loading"><span></span><h2>내 포트폴리오와 오늘 시장을<br>한 번에 대조하고 있어요.</h2><p>보유 비중 → 가격 변동 → 뉴스 순서로 분석합니다.</p></div>`;
+    $('#coach-content').innerHTML = `<div class="report-loading compact"><span></span><h2>오늘 할 일을 계산 중이에요.</h2><p>계좌 · 가격 · 최근 기사</p></div>`;
     try {
-      await Promise.all([loadMarket(true), loadNews(true), loadHealth()]);
+      await Promise.all([loadMarket(false), loadNews(false), loadHealth()]);
+      renderTimingReport(true);
       await loadCompanion();
-      renderTimingReport();
+      renderTimingReport(false);
     } catch (error) {
       renderCoachError(error);
     }
   }
 
-  function renderTimingReport() {
+  function renderTimingReport(aiPending = false) {
     const market = state.market;
     if (!market) return;
     const p = state.portfolio;
     const c = state.companion || {};
     const fallback = localTimingFallback();
-    const portfolioOverride = p.stockWeightPct >= 25;
-    const stance = portfolioOverride ? fallback[0] : (c.stance || fallback[0]);
+    const stance = c.stance || fallback[0];
     const timing = c.timing || fallback[1];
     const timingLabel = c.timingLabel || fallback[2];
     const current = Number(market.market.price);
     const returnPct = p.averagePrice > 0 ? ((current - p.averagePrice) / p.averagePrice) * 100 : 0;
-    const holdingValue = current * p.holdingShares;
     const dayChange = Number(market.market.changePct || 0);
     const range = Number(market.derived.rangePositionPct || 0);
     const stanceMeta = {
@@ -556,34 +570,36 @@
       BUY_CHECK: ['매수 우선 검토', 'buy'], INSUFFICIENT: ['정보 부족', 'unknown']
     }[stance] || ['조건 확인', 'wait'];
     const newsItems = (state.news?.items || []).slice(0, 3);
+    const topNews = newsItems[0];
     const portfolioText = c.portfolioDiagnosis || `현재 ${p.holdingShares.toLocaleString('ko-KR')}주, 평균 ${p.averagePrice.toLocaleString('ko-KR')}원, 종목 비중 ${p.stockWeightPct}%예요.`;
     const marketText = c.marketDiagnosis || `오늘 ${formatPercent(dayChange)}, 최근 5일 가격대의 ${range.toFixed(1)}% 위치예요.`;
-    const newsText = c.newsDiagnosis || `관련 공개 헤드라인 ${newsItems.length}건을 확인했지만 제목만으로 원인을 확정하지 않아요.`;
+    const newsText = c.newsDiagnosis || (topNews ? `최근 기사 ${newsItems.length}건을 확인했어요. 제목만으로 가격 원인을 단정하지 않아요.` : '관련 최신 기사를 찾지 못했어요.');
+    const decisionType = c.decisionType || ({ entry: '매수 판단', exit: '매도 판단', all: '우선순위 판단' }[state.dilemma]);
+    const actionLabel = c.actionLabel || ({ entry: '오늘 추가 매수', exit: '먼저 검토할 수량', all: '오늘의 우선순위' }[state.dilemma]);
+    const actionValue = c.actionValue || (state.dilemma === 'entry' ? '0원 · 보류' : state.dilemma === 'exit' ? `${Math.max(1, Math.round(p.holdingShares * .25))}주 · 25%` : '기준 먼저 설정');
+    const nextCheck = c.nextCheck || '계좌 비중과 새 기사를 확인한 뒤 다시 판단';
+    const modelPlan = Array.isArray(c.actionPlan) && c.actionPlan.length === 3 ? c.actionPlan : [];
+    const plan = modelPlan.length ? modelPlan : state.dilemma === 'entry'
+      ? [`오늘 추가 가능 금액 ${p.availableCash.toLocaleString('ko-KR')}원을 넘기지 않기`, '진입한다면 총액을 3번으로 나누기', nextCheck]
+      : state.dilemma === 'exit'
+        ? ['보유 이유를 깨는 새 소식 확인', `필요하면 ${Math.max(1, Math.round(p.holdingShares * .25))}주부터 검토`, nextCheck]
+        : ['오늘 추가 매수는 멈추기', `보유분 중 ${Math.max(1, Math.round(p.holdingShares * .25))}주 정리 여부 점검`, nextCheck];
+    const primaryButton = state.dilemma === 'entry' ? '오늘 매수 보류로 메모' : state.dilemma === 'exit' ? '정리 수량 검토안 저장' : '오늘 우선순위 저장';
     state.report = { stance, timing, timingLabel };
     setCoachProgress(3);
-    if ($('#coach-mode')) $('#coach-mode').textContent = c.mode === 'ai' ? `OpenAI · ${c.model || '실시간 분석'}` : 'AI · 안전 대체 분석';
+    if ($('#coach-mode')) $('#coach-mode').textContent = aiPending ? 'AI · 결론 먼저 표시' : c.mode === 'ai' ? `OpenAI · ${c.model || '실시간 분석'}` : 'AI · 공개 데이터 분석';
     $('#coach-content').setAttribute('aria-busy', 'false');
-    $('#coach-content').innerHTML = `<div class="timing-report">
-      <div class="report-overline"><span>AI TIMING REPORT</span><b>${escapeHTML(state.name)} · 지금</b></div>
-      <article class="timing-hero ${escapeHTML(stanceMeta[1])}">
-        <div><span>${escapeHTML(stanceMeta[0])}</span><small>확신 ${escapeHTML(c.confidence || 'LOW')}</small></div>
-        <h2>${escapeHTML(timingLabel)}</h2>
-        <p>내 포트폴리오와 공개 시장 근거를 함께 본 오늘의 기본 판단입니다.</p>
-      </article>
-      <section class="portfolio-scoreboard" aria-label="포트폴리오 핵심 지표">
-        <div><span>보유 평가액</span><b>${escapeHTML(formatPrice(holdingValue, market.market.currency))}</b></div>
-        <div><span>내 수익률</span><b class="${returnPct >= 0 ? 'up' : 'down'}">${escapeHTML(formatPercent(returnPct))}</b></div>
-        <div><span>종목 비중</span><b class="${p.stockWeightPct >= 25 ? 'warn' : ''}">${p.stockWeightPct.toFixed(1)}%</b></div>
+    $('#coach-content').innerHTML = `<div class="timing-report decision-report ${escapeHTML(state.dilemma)}">
+      <div class="decision-report-head"><div><span>${escapeHTML(decisionType)}</span><small>${aiPending ? 'AI 근거 보강 중' : `계좌·가격·기사 ${newsItems.length}건 분석`}</small></div><h2>${escapeHTML(timingLabel)}</h2></div>
+      <section class="today-action ${escapeHTML(stanceMeta[1])}" aria-label="오늘 할 일"><span>${escapeHTML(actionLabel)}</span><strong>${escapeHTML(actionValue)}</strong><p><b>다시 볼 조건</b> ${escapeHTML(nextCheck)}</p></section>
+      <section class="compact-proof" aria-labelledby="proof-title"><h3 id="proof-title">왜 이렇게 봤냐면</h3>
+        <div><b>내 계좌</b><strong>${p.stockWeightPct.toFixed(1)}%</strong><span>${escapeHTML(portfolioText)}</span></div>
+        <div><b>오늘 가격</b><strong class="${dayChange >= 0 ? 'up' : 'down'}">${escapeHTML(formatPercent(dayChange))}</strong><span>${escapeHTML(marketText)}</span></div>
+        ${topNews ? `<a href="${escapeHTML(topNews.url)}" target="_blank" rel="noopener noreferrer"><b>최근 기사</b><strong>${escapeHTML(topNews.publisher)}</strong><span>${escapeHTML(topNews.title)}</span><i>↗</i></a>` : `<div><b>최근 기사</b><strong>UNKNOWN</strong><span>${escapeHTML(newsText)}</span></div>`}
       </section>
-      <section class="visual-evidence">
-        <div class="evidence-head"><span>판단 근거 3개</span><b>같은 축으로 비교했어요</b></div>
-        <article><div><span>1 · 내 포트폴리오</span><b>${p.stockWeightPct >= 25 ? '집중도 높음' : '집중도 보통'}</b></div><div class="metric-track"><i style="width:${Math.min(100, p.stockWeightPct * 2)}%"></i><em style="left:50%">권장 확인선 25%</em></div><p>${escapeHTML(portfolioText)}</p></article>
-        <article><div><span>2 · 오늘 가격</span><b>${escapeHTML(formatPercent(dayChange))}</b></div><div class="day-range"><i style="left:${Math.max(2, Math.min(98, range))}%"></i><span>5일 저점</span><span>5일 고점</span></div><p>${escapeHTML(marketText)}</p></article>
-        <article><div><span>3 · 현 시점 뉴스</span><b>${newsItems.length}건</b></div><div class="news-pulse">${newsItems.map((_, index) => `<i style="height:${18 + index * 8}px"></i>`).join('')}</div><p>${escapeHTML(newsText)}</p></article>
-      </section>
-      <section class="report-news"><div><span>근거 원문</span><b>제목을 눌러 확인</b></div>${newsItems.map((item) => `<a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer"><span>${escapeHTML(item.title)}</span><i>↗</i></a>`).join('') || '<p>연결된 최근 뉴스가 없습니다.</p>'}</section>
-      <button class="report-cta" type="button" data-action="show-action-plan">그래서, 오늘 어떻게 할까요? <span>→</span></button>
-      <p class="report-boundary">시세·뉴스는 지연될 수 있으며, 실제 주문 전 최신 호가를 다시 확인해야 합니다.</p>
+      <details class="compact-detail"><summary>분석 기준 더 보기 <span>+</span></summary><ol>${plan.map((item, index) => `<li><b>${index + 1}</b><span>${escapeHTML(item)}</span></li>`).join('')}</ol><p>${escapeHTML(c.riskNote || '공개 시세와 기사 제목은 지연되거나 실제 주문 시점과 다를 수 있어요.')}</p><div><a href="${escapeHTML(market.sourceUrl)}" target="_blank" rel="noopener noreferrer">시세 원문 ↗</a>${state.news?.sourceUrl ? `<a href="${escapeHTML(state.news.sourceUrl)}" target="_blank" rel="noopener noreferrer">기사 검색 원문 ↗</a>` : ''}</div></details>
+      <div class="report-actions"><button class="primary" type="button" data-decision="pause">${escapeHTML(primaryButton)}</button><button type="button" data-action="restart-flow">다른 고민 선택</button></div>
+      <p id="decision-confirmation" class="report-boundary">실제 주문은 실행하지 않아요 · ${escapeHTML(formatAsOf(market.market.asOf))} 기준</p>
     </div>`;
   }
 
@@ -880,21 +896,21 @@
     state.decisionChoice = null;
     setCoachProgress(1);
     if ($('#intent-picker')) $('#intent-picker').hidden = false;
-    if ($('#coach-mode')) $('#coach-mode').textContent = 'AI · 고민부터 들을게요';
+    if ($('#coach-mode')) $('#coach-mode').textContent = 'AI · 고민 하나만 선택';
     $('#coach-content').setAttribute('aria-busy', 'false');
     $('#coach-content').innerHTML = `
       <div class="intent-options dilemma-options">
         <button type="button" data-dilemma="entry">
-          <b>언제, 얼마나 사야 할지 모르겠어요</b>
-          <span>진입 타이밍과 분할 금액 보기 <i>→</i></span>
+          <b>언제·얼마나 살지</b>
+          <span>매수 판단 <i>→</i></span>
         </button>
         <button type="button" data-dilemma="exit">
-          <b>언제 팔아야 할지 모르겠어요</b>
-          <span>보유 기준과 정리 수량 보기 <i>→</i></span>
+          <b>언제 팔지</b>
+          <span>매도 판단 <i>→</i></span>
         </button>
         <button type="button" data-dilemma="all">
-          <b>다 모르겠어요</b>
-          <span>매수·매도 기준부터 함께 만들기 <i>→</i></span>
+          <b>둘 다 모르겠어요</b>
+          <span>우선순위 판단 <i>→</i></span>
         </button>
       </div>`;
   }

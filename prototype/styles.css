@@ -257,7 +257,7 @@ button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px 
 .coach-identity small { margin-bottom: 3px; color: var(--muted); font-size: 8px; }
 .coach-identity b { font-family: KakaoBig, sans-serif; font-size: 13px; }
 .sheet-close { color: var(--muted); font-size: 22px; }
-.coach-progress { padding: 10px 18px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.coach-progress { padding: 10px 18px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
 .coach-progress span { min-width: 0; display: flex; align-items: center; gap: 4px; color: #aaa9a1; font-size: 7px; font-weight: 700; white-space: nowrap; }
 .coach-progress span::after { content: ""; height: 2px; flex: 1; border-radius: 99px; background: #e9e9e4; }
 .coach-progress span:last-child::after { display: none; }
@@ -557,6 +557,53 @@ button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px 
 .coach-boundary { min-height: calc(48px + env(safe-area-inset-bottom)); padding: 10px 18px calc(10px + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); background: #fafaf8; color: var(--muted); font-size: 7px; }
 .coach-boundary b { color: #4c4c48; }
 
+/* Decision-first mobile report */
+.selected-dilemma { width: fit-content; padding: 5px 8px; display: inline-flex; border-radius: 4px; background: var(--yellow); color: var(--ink); font-size: 9px; font-weight: 800; }
+.portfolio-compact { margin-top: 16px; }
+.portfolio-compact label { min-height: 72px; background: white; }
+.report-loading.compact { min-height: 250px; }
+.report-loading.compact h2 { font-size: 20px; }
+.decision-report { max-width: 100%; padding-bottom: 6px; }
+.decision-report-head { padding: 2px 1px 15px; }
+.decision-report-head > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.decision-report-head span { color: #8b7800; font-size: 10px; font-weight: 800; }
+.decision-report-head small { color: var(--muted); font-size: 9px; }
+.decision-report-head h2 { max-width: 340px; margin: 9px 0 0; font-family: KakaoBig, sans-serif; font-size: 25px; line-height: 1.32; letter-spacing: -.03em; word-break: keep-all; }
+.today-action { padding: 18px; border-radius: 14px; background: var(--ink); color: white; }
+.today-action > span { display: block; color: #bcbcb6; font-size: 10px; font-weight: 700; }
+.today-action > strong { display: block; margin-top: 7px; font-family: KakaoBig, sans-serif; font-size: 25px; line-height: 1.25; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+.today-action > p { margin: 12px 0 0; padding-top: 11px; border-top: 1px solid #3a3a36; color: #d7d7d1; font-size: 10px; line-height: 1.45; }
+.today-action > p b { margin-right: 5px; color: var(--yellow); }
+.today-action.buy { background: #3d1520; }
+.today-action.sell { background: #102b52; }
+.compact-proof { margin-top: 20px; }
+.compact-proof h3 { margin: 0 0 7px; font-family: KakaoBig, sans-serif; font-size: 16px; letter-spacing: -.02em; }
+.compact-proof > div, .compact-proof > a { min-height: 58px; padding: 10px 1px; display: grid; grid-template-columns: 66px 66px minmax(0, 1fr); align-items: center; gap: 7px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.compact-proof b { color: var(--muted); font-size: 10px; }
+.compact-proof strong { overflow: hidden; font-size: 11px; font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }
+.compact-proof strong.up { color: var(--red); }
+.compact-proof strong.down { color: var(--blue); }
+.compact-proof span { display: -webkit-box; overflow: hidden; color: #555550; font-size: 10px; line-height: 1.45; word-break: keep-all; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.compact-proof > a { grid-template-columns: 66px 66px minmax(0, 1fr) 12px; }
+.compact-proof > a i { color: var(--muted); font-size: 11px; font-style: normal; }
+.compact-detail { margin-top: 10px; border-bottom: 1px solid var(--line); }
+.compact-detail summary { min-height: 50px; display: flex; align-items: center; justify-content: space-between; color: #4f4f4a; cursor: pointer; font-size: 10px; font-weight: 700; list-style: none; }
+.compact-detail summary::-webkit-details-marker { display: none; }
+.compact-detail summary span { font-size: 16px; font-weight: 400; }
+.compact-detail[open] { padding-bottom: 13px; }
+.compact-detail[open] summary span { transform: rotate(45deg); }
+.compact-detail ol { margin: 0; padding: 0; display: grid; gap: 7px; list-style: none; }
+.compact-detail li { display: grid; grid-template-columns: 21px 1fr; align-items: start; gap: 8px; }
+.compact-detail li b { width: 21px; height: 21px; display: grid; place-items: center; border-radius: 50%; background: var(--yellow); font-size: 8px; }
+.compact-detail li span { padding-top: 2px; color: #3f3f3a; font-size: 10px; line-height: 1.5; }
+.compact-detail > p { margin: 11px 0 0; color: var(--muted); font-size: 9px; line-height: 1.5; }
+.compact-detail > div { margin-top: 9px; display: flex; gap: 12px; }
+.compact-detail > div a { color: #605300; font-size: 9px; font-weight: 700; text-decoration: none; }
+.report-actions { margin-top: 14px; display: grid; grid-template-columns: 1.35fr .8fr; gap: 7px; }
+.report-actions button { min-height: 49px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 9px; background: white; color: var(--ink); font-size: 10px; font-weight: 800; }
+.report-actions .primary { border-color: var(--yellow); background: var(--yellow); }
+.decision-report .report-boundary { margin: 9px 0 0; color: var(--muted); font-size: 8px; line-height: 1.45; text-align: center; }
+
 @media (min-width: 700px) {
   body { padding: 24px 0; }
   .market-app { min-height: calc(100dvh - 48px); border-radius: 26px; overflow: hidden; }
@@ -630,7 +677,7 @@ button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px 
   .intent-step, .stage-kicker { font-size: 10px; letter-spacing: 0; }
   .intent-picker h2, .stage-screen h2 { font-size: clamp(23px, 6.5vw, 27px); line-height: 1.34; letter-spacing: -.028em; word-break: keep-all; overflow-wrap: break-word; }
   .intent-picker p, .stage-screen > p { font-size: 11px; line-height: 1.62; word-break: keep-all; }
-  .intent-options button { min-height: 84px; padding: 15px; border-radius: 13px; transition: transform .16s ease, border-color .16s ease, background .16s ease; }
+  .intent-options button { min-height: 72px; padding: 14px 15px; border-radius: 13px; transition: transform .16s ease, border-color .16s ease, background .16s ease; }
   .intent-options button:active { transform: scale(.985); }
   .intent-options button b { max-width: 65%; font-size: 16px; line-height: 1.38; letter-spacing: -.02em; white-space: normal; word-break: keep-all; }
   .intent-options button span { font-size: 10px; line-height: 1.45; }
@@ -666,6 +713,10 @@ button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px 
   .verdict-card h2 { font-size: 22px; letter-spacing: -.028em; }
   .verdict-card p, .plain-flow span, .action-roadmap li span { font-size: 11px; }
   .coach-boundary { min-height: calc(54px + env(safe-area-inset-bottom)); font-size: 9px; line-height: 1.35; }
+  .decision-report-head h2 { font-size: 25px; }
+  .today-action > strong { font-size: 25px; }
+  .compact-proof > div, .compact-proof > a { min-height: 61px; }
+  .report-actions button { min-height: 52px; font-size: 11px; }
 
   .stage-screen > *, .timing-report > * { animation: content-rise .44s cubic-bezier(.16, 1, .3, 1) both; }
   .stage-screen > :nth-child(2), .timing-report > :nth-child(2) { animation-delay: .04s; }
@@ -682,6 +733,9 @@ button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px 
   .intent-options button span { text-align: left; }
   .portfolio-form { grid-template-columns: 1fr; }
   .coach-boundary { align-items: flex-start; flex-direction: column; gap: 3px; }
+  .compact-proof > div { grid-template-columns: 61px 60px minmax(0, 1fr); }
+  .compact-proof > a { grid-template-columns: 61px 60px minmax(0, 1fr) 10px; }
+  .report-actions { grid-template-columns: 1fr; }
 }
 
 @keyframes content-rise {

@@ -1,6 +1,6 @@
 """Public news adapter for the inline stock companion.
 
-The adapter reads Yahoo Finance's public RSS feed, preserves article links and
+The adapter reads Google News's public RSS feed, preserves article links and
 timestamps, and never infers whether a headline is good or bad for a stock.
 """
 
@@ -18,7 +18,7 @@ from xml.etree import ElementTree
 from market_service import MarketDataError, normalize_symbol
 
 
-YAHOO_NEWS_RSS = "https://feeds.finance.yahoo.com/rss/2.0/headline"
+GOOGLE_NEWS_RSS = "https://news.google.com/rss/search"
 USER_AGENT = "OrderPacerPrototype/1.0 (+public-news-demo)"
 
 
@@ -66,6 +66,8 @@ def parse_news_feed(payload: bytes | str, *, symbol: str, limit: int = 6) -> dic
             continue
         source_node = item.find("source")
         source = _clean_text(source_node.text if source_node is not None else "") or "출처 미표시"
+        if title.endswith(f" - {source}"):
+            title = title[: -(len(source) + 3)]
         articles.append(
             {
                 "title": title,
@@ -80,9 +82,9 @@ def parse_news_feed(payload: bytes | str, *, symbol: str, limit: int = 6) -> dic
 
     return {
         "symbol": symbol,
-        "provider": "Yahoo Finance public RSS",
-        "providerNotice": "제목·출처·시각만 전달합니다. 기사 내용의 정확성이나 주가 영향은 확인되지 않았습니다.",
-        "sourceUrl": f"https://finance.yahoo.com/quote/{quote(symbol)}/news",
+        "provider": "Google News public RSS",
+        "providerNotice": "최근 7일의 제목·출처·시각을 사용합니다. 기사 제목만으로 가격 영향을 확정하지 않습니다.",
+        "sourceUrl": "",
         "fetchedAt": datetime.now(timezone.utc).isoformat(),
         "items": articles,
         "articles": articles,
@@ -98,7 +100,9 @@ def fetch_news_snapshot(
     fetcher: Callable[[str, float], bytes] = _default_fetch,
 ) -> dict[str, Any]:
     normalized = normalize_symbol(symbol)
-    url = f"{YAHOO_NEWS_RSS}?s={quote(normalized)}&region=US&lang=en-US"
+    query_name = _clean_text(name, 80) or normalized
+    url = f"{GOOGLE_NEWS_RSS}?q={quote(f'{query_name} when:7d')}&hl=ko&gl=KR&ceid=KR%3Ako"
     result = parse_news_feed(fetcher(url, timeout), symbol=normalized)
-    result["queryName"] = _clean_text(name, 80)
+    result["queryName"] = query_name
+    result["sourceUrl"] = url
     return result

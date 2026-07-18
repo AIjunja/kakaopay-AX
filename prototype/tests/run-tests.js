@@ -136,7 +136,7 @@ test('고민 신호는 동의와 두 종류 이상의 임계 행동이 있어야
 test('종목 화면 안에서 선제 제안과 AI 바텀시트가 바로 이어진다', () => {
   const html = fs.readFileSync(path.join(prototypeRoot, 'index.html'), 'utf8');
   const browserApp = fs.readFileSync(path.join(prototypeRoot, 'app.js'), 'utf8');
-  ['id="ai-nudge"', 'id="coach-sheet"', 'data-open-coach="ask"', 'data-dilemma="entry"', 'data-dilemma="exit"', 'data-dilemma="all"', '지금, 왜 고민하고 계세요?', '언제, 얼마나 사야 할지 모르겠어요', '언제 팔아야 할지 모르겠어요', '다 모르겠어요'].forEach((text) => {
+  ['id="ai-nudge"', 'id="coach-sheet"', 'data-open-coach="ask"', 'data-dilemma="entry"', 'data-dilemma="exit"', 'data-dilemma="all"', '지금 필요한 건?', '언제·얼마나 살지', '언제 팔지', '둘 다 모르겠어요'].forEach((text) => {
     assert.ok(html.includes(text), `인라인 판단 흐름 누락: ${text}`);
   });
   assert.ok(!html.includes('팔지 고민 중'), '진입 화면이 의도 선택 전부터 매도 상태로 고정됨');
@@ -155,7 +155,8 @@ test('종목 화면 안에서 선제 제안과 AI 바텀시트가 바로 이어�
   assert.ok(browserApp.includes('renderActionPlan'));
   assert.ok(browserApp.includes('portfolio: state.portfolio'), 'AI 요청에 포트폴리오가 전달되지 않음');
   assert.ok(browserApp.includes('data-action="analyze-portfolio"'));
-  assert.ok(browserApp.includes('data-action="show-action-plan"'));
+  assert.ok(browserApp.includes('class="today-action'), '결과 첫 화면에 오늘 할 일이 없음');
+  assert.ok(browserApp.includes('왜 이렇게 봤냐면'), '계좌·가격·기사 근거 요약이 없음');
   assert.ok(!html.includes('data-intent="buy"'), '진입 질문이 다시 매수/매도 선택으로 돌아감');
 });
 

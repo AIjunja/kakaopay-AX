@@ -10,7 +10,7 @@
 4. 이름은 `OPENAI_API_KEY`로 입력하고 값 입력창에 본인의 OpenAI API 키를 붙여넣습니다.
 5. Pages에서는 Secret 타입 드롭다운 대신 **Encrypt** 버튼/토글을 켠 뒤 저장합니다.
 6. 필요하면 **Deployments → Retry deployment**로 최신 `main`을 다시 배포합니다.
-7. https://kakaopay-ax.pages.dev/api/health 에서 `aiMode: true`와 `aiModel: "gpt-5.6-terra"`를 확인합니다.
+7. https://kakaopay-ax.pages.dev/api/health 에서 `aiMode: true`와 `aiModel: "gpt-5.6-luna"`를 확인합니다.
 
 키를 명령어나 GitHub 파일에 적지 마세요. 채팅에도 붙여넣지 않습니다.
 

@@ -16,7 +16,7 @@ RSS = b"""<?xml version="1.0" encoding="UTF-8"?>
 class NewsServiceTests(unittest.TestCase):
     def test_parse_news_preserves_public_provenance(self) -> None:
         result = parse_news_feed(RSS, symbol="INTC")
-        self.assertEqual(result["provider"], "Yahoo Finance public RSS")
+        self.assertEqual(result["provider"], "Google News public RSS")
         self.assertEqual(result["count"], 1)
         self.assertEqual(result["items"][0]["status"], "PUBLIC_HEADLINE")
         self.assertTrue(result["items"][0]["url"].startswith("https://"))

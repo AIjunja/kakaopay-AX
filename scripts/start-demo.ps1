@@ -15,11 +15,11 @@ if ($env:TOSSINVEST_CLIENT_ID -and $env:TOSSINVEST_CLIENT_SECRET -and $env:MARKE
 } else {
     Write-Host 'Market data: Yahoo Finance public chart (may be delayed)' -ForegroundColor DarkCyan
 }
-Write-Host 'News: Yahoo Finance public RSS headlines' -ForegroundColor DarkCyan
+Write-Host 'News: Google News public RSS headlines' -ForegroundColor DarkCyan
 if (-not $env:OPENAI_API_KEY) {
     Write-Host 'Companion mode: deterministic local fallback' -ForegroundColor Yellow
 } else {
-    $ModelLabel = if ($env:OPENAI_MODEL) { $env:OPENAI_MODEL } else { 'gpt-5-mini (default)' }
+    $ModelLabel = if ($env:OPENAI_MODEL) { $env:OPENAI_MODEL } else { 'gpt-5.6-luna (default)' }
     Write-Host "Companion mode: OpenAI Responses API / $ModelLabel" -ForegroundColor Green
 }
 Write-Host 'Press Ctrl+C to stop.' -ForegroundColor Yellow
