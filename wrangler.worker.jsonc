@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "kakaopay-ax",
+  "main": "./worker/index.js",
+  "compatibility_date": "2026-07-18",
+  "assets": {
+    "directory": "./prototype",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "OPENAI_MODEL": "gpt-5-mini"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

@@ -4,8 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
+    "dev": "wrangler pages dev prototype",
+    "deploy": "wrangler pages deploy",
+    "dev:worker": "wrangler dev --config wrangler.worker.jsonc",
+    "deploy:worker": "wrangler deploy --config wrangler.worker.jsonc",
     "check": "node --check worker/index.js && node worker/index.test.mjs && node prototype/tests/run-tests.js"
   },
   "devDependencies": {
